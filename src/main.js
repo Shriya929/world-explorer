@@ -299,10 +299,9 @@ document.querySelectorAll("[data-action]").forEach(button => {
       document.getElementById("country-panel").hidden = true;
     }
 
-    if (action === "visit-country" && selectedCountry) {
-      showScreen("world");
-      document.getElementById("location-label").textContent =
-        `Welcome to ${selectedCountry.name}! More places coming soon.`;
+   if (action === "visit-country" && selectedCountry) {
+  showScreen("world");
+  startWorld(selectedCountry);
     }
 
     if (action === "pause") {
