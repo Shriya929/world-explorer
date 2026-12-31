@@ -342,7 +342,221 @@ document.getElementById("country-search").addEventListener(
   "input",
   displayCountries
 );
+// 3D EXPLORATION WORLD
 
+let worldRenderer;
+let worldAnimation;
+let worldCamera;
+let worldScene;
+let player;
+
+function startWorld(country) {
+  const container = document.getElementById("game-canvas");
+
+  if (worldAnimation) {
+    cancelAnimationFrame(worldAnimation);
+  }
+
+  container.innerHTML = "";
+
+  worldScene = new THREE.Scene();
+  worldScene.background = new THREE.Color(0x8bc9ed);
+  worldScene.fog = new THREE.Fog(0x8bc9ed, 25, 85);
+
+  worldCamera = new THREE.PerspectiveCamera(
+    65,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    150
+  );
+
+  worldCamera.position.set(0, 4, 10);
+
+  worldRenderer = new THREE.WebGLRenderer({ antialias: true });
+  worldRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  worldRenderer.setSize(container.clientWidth, container.clientHeight);
+  container.appendChild(worldRenderer.domElement);
+
+  // LIGHTING
+  worldScene.add(new THREE.HemisphereLight(0xffffff, 0x526b45, 2));
+
+  const sun = new THREE.DirectionalLight(0xffffff, 2);
+  sun.position.set(-10, 20, 10);
+  worldScene.add(sun);
+
+  // GROUND
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(100, 100),
+    new THREE.MeshStandardMaterial({
+      color: 0x477d42,
+      roughness: 1
+    })
+  );
+
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.2;
+  worldScene.add(ground);
+
+  // WALKING PATH
+  const path = new THREE.Mesh(
+    new THREE.PlaneGeometry(5, 70),
+    new THREE.MeshStandardMaterial({ color: 0xc7b18b })
+  );
+
+  path.rotation.x = -Math.PI / 2;
+  path.position.set(0, -0.1, -12);
+  worldScene.add(path);
+
+  // DISTANT MOUNTAINS
+  for (let i = 0; i < 9; i++) {
+    const mountain = new THREE.Mesh(
+      new THREE.ConeGeometry(5 + Math.random() * 4, 10 + Math.random() * 9, 5),
+      new THREE.MeshStandardMaterial({
+        color: i % 2 ? 0x567b79 : 0x708b85,
+        flatShading: true
+      })
+    );
+
+    mountain.position.set(
+      (i - 4) * 12,
+      5,
+      -38 - Math.random() * 12
+    );
+
+    worldScene.add(mountain);
+  }
+
+  // TREES
+  function makeTree(x, z) {
+    const tree = new THREE.Group();
+
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.25, 0.4, 3, 7),
+      new THREE.MeshStandardMaterial({ color: 0x65452e })
+    );
+
+    trunk.position.y = 1.5;
+    tree.add(trunk);
+
+    const leaves = new THREE.Mesh(
+      new THREE.ConeGeometry(2, 5, 7),
+      new THREE.MeshStandardMaterial({
+        color: 0x287447,
+        flatShading: true
+      })
+    );
+
+    leaves.position.y = 4.5;
+    tree.add(leaves);
+
+    tree.position.set(x, 0, z);
+    worldScene.add(tree);
+  }
+
+  for (let i = 0; i < 30; i++) {
+    const z = -Math.random() * 55;
+    makeTree(-6 - Math.random() * 9, z);
+    makeTree(6 + Math.random() * 9, z);
+  }
+
+  // SMALL EXPLORATION BUILDING
+  const building = new THREE.Group();
+
+  const walls = new THREE.Mesh(
+    new THREE.BoxGeometry(6, 4, 5),
+    new THREE.MeshStandardMaterial({ color: 0xe6d8bb })
+  );
+  walls.position.y = 2;
+  building.add(walls);
+
+  const roof = new THREE.Mesh(
+    new THREE.ConeGeometry(4.5, 3, 4),
+    new THREE.MeshStandardMaterial({ color: 0x874c35 })
+  );
+  roof.position.y = 5.5;
+  roof.rotation.y = Math.PI / 4;
+  building.add(roof);
+
+  building.position.set(11, 0, -18);
+  worldScene.add(building);
+
+  // PLAYER MARKER
+  player = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.45, 1, 4, 8),
+    new THREE.MeshStandardMaterial({ color: 0x187ed0 })
+  );
+
+  body.position.y = 1.1;
+  player.add(body);
+
+  player.position.set(0, 0, 5);
+  worldScene.add(player);
+
+  worldCamera.position.set(0, 5, 11);
+  worldCamera.lookAt(player.position);
+
+  // MOVEMENT
+  const keys = {};
+
+  function keyDown(event) {
+    keys[event.key.toLowerCase()] = true;
+  }
+
+  function keyUp(event) {
+    keys[event.key.toLowerCase()] = false;
+  }
+
+  window.addEventListener("keydown", keyDown);
+  window.addEventListener("keyup", keyUp);
+
+  // ANIMATION
+  function animateWorld() {
+    worldAnimation = requestAnimationFrame(animateWorld);
+
+    if (keys.w) player.position.z -= 0.12;
+    if (keys.s) player.position.z += 0.12;
+    if (keys.a) player.position.x -= 0.12;
+    if (keys.d) player.position.x += 0.12;
+
+    player.position.x = THREE.MathUtils.clamp(player.position.x, -35, 35);
+    player.position.z = THREE.MathUtils.clamp(player.position.z, -45, 15);
+
+    worldCamera.position.x +=
+      (player.position.x - worldCamera.position.x) * 0.04;
+
+    worldCamera.position.z +=
+      (player.position.z + 9 - worldCamera.position.z) * 0.04;
+
+    worldCamera.lookAt(
+      player.position.x,
+      player.position.y + 1,
+      player.position.z
+    );
+
+    worldRenderer.render(worldScene, worldCamera);
+  }
+
+  animateWorld();
+
+  // Resize the 3D world when the browser changes size.
+  const resizeWorld = () => {
+    if (!worldRenderer || !worldCamera) return;
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    worldCamera.aspect = width / height;
+    worldCamera.updateProjectionMatrix();
+    worldRenderer.setSize(width, height);
+  };
+
+  window.addEventListener("resize", resizeWorld);
+
+  document.getElementById("location-label").textContent =
+    `Exploring ${country.name} — use W, A, S, D to move!`;
+}
 // START APPLICATION
 
 displayCountries();
