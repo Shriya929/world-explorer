@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLD WONDERS 🌍</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <script type="module" src="./src/main.js"></script>
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="topbar">
+      <div class="logo">🌍 WORLD WONDERS</div>
+      <nav>
+        <button data-view="home">Home</button>
+        <button data-view="explore">Explore Earth</button>
+        <button data-view="passport">My Passport</button>
+        <button data-view="journal">Journal</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home-screen" class="screen">
+        <div class="welcome">
+          <p class="eyebrow">ONE EARTH. COUNTLESS PLACES.</p>
+          <h1>THE WORLD<br>IS YOURS TO EXPLORE.</h1>
+          <p>Discover countries, explore amazing places and experience our planet.</p>
+          <button class="primary-button" data-action="start">
+            Begin your adventure →
+          </button>
+        </div>
+        <div id="home-globe" class="globe-area"></div>
+        <p class="home-note">195 countries • Endless discoveries</p>
+      </section>
+
+      <section id="explore-screen" class="screen" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR PLANET AWAITS</p>
+            <h1>Explore Earth</h1>
+          </div>
+          <button data-action="back-home">← Home</button>
+        </div>
+
+        <div class="explore-layout">
+          <aside class="explore-menu">
+            <h2>Discover</h2>
+            <input id="country-search" type="search"
+              placeholder="Search for a country...">
+            <div id="continent-list">
+              <button data-continent="All">🌎 All continents</button>
+              <button data-continent="Asia">🌏 Asia</button>
+              <button data-continent="Africa">🌍 Africa</button>
+              <button data-continent="Europe">🏰 Europe</button>
+              <button data-continent="North America">🌎 North America</button>
+              <button data-continent="South America">🌿 South America</button>
+              <button data-continent="Oceania">🏝️ Oceania</button>
+            </div>
+            <div id="country-results"></div>
+          </aside>
+
+          <div class="globe-panel">
+            <div id="globe-canvas" class="globe-area"></div>
+            <p>Drag to rotate • Scroll to zoom</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="world-screen" class="screen" hidden>
+        <div id="game-canvas"></div>
+        <div class="game-hud">
+          <button data-action="map">🗺️ Map</button>
+          <button data-action="camera">📷 Change camera</button>
+          <button data-action="pause">Ⅱ Pause</button>
+        </div>
+        <div id="location-label">Your adventure begins here!</div>
+        <div class="game-controls">
+          <span>W A S D — Move</span>
+          <span>SPACE — Jump</span>
+          <span>E — Interact</span>
+          <span>C — Camera</span>
+        </div>
+      </section>
+
+      <section id="passport-screen" class="screen" hidden>
+        <button data-action="back-home">← Home</button>
+        <h1>🛂 My World Passport</h1>
+        <p>Your discoveries and country stamps will appear here.</p>
+        <div id="passport-stamps"></div>
+      </section>
+
+      <section id="journal-screen" class="screen" hidden>
+        <button data-action="back-home">← Home</button>
+        <h1>📖 My Discovery Journal</h1>
+        <p>Keep track of the amazing places you discover.</p>
+        <div id="journal-entries"></div>
+      </section>
+    </main>
+
+    <div id="country-panel" class="popup" hidden>
+      <button data-action="close-country" class="close-button">✕</button>
+      <div id="country-details"></div>
+      <button data-action="visit-country" class="primary-button">
+        Explore this country →
+      </button>
+    </div>
+
+    <div id="pause-panel" class="popup" hidden>
+      <h2>Adventure paused</h2>
+      <button data-action="resume">Continue exploring</button>
+      <button data-action="back-home">Return home</button>
+    </div>
+
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-planet">🌎</div>
+        <h1>WORLD WONDERS</h1>
+        <p>Preparing your adventure...</p>
+        <div class="loading-bar"><span></span></div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
