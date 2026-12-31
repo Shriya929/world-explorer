@@ -920,14 +920,26 @@ document.querySelectorAll("[data-action]").forEach(button=>{
 
 displayCountries();
 
-const loading=document.getElementById("loading-screen");
+const loading = document.getElementById("loading-screen");
 
-window.addEventListener("load",()=>{
+function hideLoadingScreen() {
+  if (!loading) return;
+
+  loading.style.opacity = "0";
+  loading.style.pointerEvents = "none";
+
+  setTimeout(() => {
+    loading.hidden = true;
+  }, 750);
+}
+
+try {
   createHomeGlobe();
-  setTimeout(()=>{
-    loading.style.opacity="0";
-    setTimeout(()=>loading.hidden=true,750);
-  },900);
+} catch (error) {
+  console.error("Globe error:", error);
+}
+
+setTimeout(hideLoadingScreen, 2000);
 });
 
 function createHomeGlobe() {
