@@ -130,7 +130,20 @@
         <div class="loading-bar"><span></span></div>
       </div>
     </div>
+ </div>
+  <script>
+  setTimeout(() => {
+    const loading = document.getElementById("loading-screen");
 
-  </div>
+    if (loading) {
+      loading.style.opacity = "0";
+      loading.style.pointerEvents = "none";
+
+      setTimeout(() => {
+        loading.hidden = true;
+      }, 750);
+    }
+  }, 5000);
+</script>
 </body>
 </html>
