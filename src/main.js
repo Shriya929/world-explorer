@@ -940,7 +940,6 @@ try {
 }
 
 setTimeout(hideLoadingScreen, 2000);
-});
 
 function createHomeGlobe() {
   function createGlobe(containerId) {
