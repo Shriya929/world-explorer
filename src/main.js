@@ -41,7 +41,7 @@ const countryCodes = {
   "South Sudan":"SS",Lesotho:"LS",Malawi:"MW",
   "Côte d'Ivoire":"CI",Benin:"BJ",Togo:"TG",Gambia:"GM",
   Liberia:"LR","Sierra Leone":"SL",Guinea:"GN",
-  "Guinea-Bissau":"GW",Mauritania:"MR",Burkina Faso:"BF",
+"Burkina Faso":"BF",
   Burundi:"BI",Djibouti:"DJ",Eswatini:"SZ",
   "Central African Republic":"CF",
   "Equatorial Guinea":"GQ","São Tomé and Príncipe":"ST",
