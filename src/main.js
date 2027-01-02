@@ -28,7 +28,7 @@ const countryCodes = {
   Cuba:"CU",Peru:"PE",Chile:"CL",Colombia:"CO",Fiji:"FJ",
   Jamaica:"JM",Morocco:"MA",Nigeria:"NG",Ghana:"GH",
   Ethiopia:"ET",Vietnam:"VN",Cambodia:"KH",Maldives:"MV",
-  Bhutan:"BT",Sri Lanka:"LK",Philippines:"PH",Mongolia:"MN",
+ Bhutan:"BT","Sri Lanka":"LK",Philippines:"PH",Mongolia:"MN",
   Jordan:"JO",Israel:"IL",Qatar:"QA",Oman:"OM",
   "United Arab Emirates":"AE",Tunisia:"TN",Algeria:"DZ",
   Senegal:"SN",Tanzania:"TZ",Uganda:"UG",Rwanda:"RW",
